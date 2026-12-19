@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>Merry Christmas</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0b0d; }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 100dvh;
+    object-fit: contain;
+    background: #0b0b0d;
+    outline: none;
+  }
+</style>
+</head>
+<body>
+<video id="v" src="video.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto" controls controlsList="nodownload noplaybackrate"></video>
+<script>
+  var v = document.getElementById('v');
+  function play() {
+    var p = v.play();
+    if (p && typeof p.catch === 'function') { p.catch(function () {}); }
+  }
+  play();
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) play(); });
+  window.addEventListener('pageshow', play);
+</script>
+</body>
+</html>
