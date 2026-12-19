@@ -2,37 +2,69 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0b0d">
-<title>Merry Christmas</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050a12">
+<title>Happy New Year, Roaa</title>
 <style>
-  html, body { margin: 0; height: 100%; background: #0b0b0d; }
-  body {
-    display: flex; align-items: center; justify-content: center;
-    overflow: hidden;
+  :root{color-scheme:dark}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%}
+  body{
+    background:radial-gradient(120% 80% at 50% 0%,#12263a 0%,#08111c 45%,#03060a 100%);
+    color:#f6e6c4;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    display:flex;align-items:center;justify-content:center;
+    min-height:100vh;min-height:100dvh;padding:20px 16px;
   }
-  video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    max-height: 100dvh;
-    object-fit: contain;
-    background: #0b0b0d;
-    outline: none;
-  }
+  .card{width:100%;max-width:420px;text-align:center}
+  h1{margin:0 0 2px;font-size:clamp(20px,6.2vw,26px);font-weight:500;letter-spacing:3px;text-transform:uppercase;color:#e8d7ae}
+  .name{margin:0 0 16px;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;
+        font-size:clamp(32px,11vw,44px);color:#ffd76e;text-shadow:0 0 26px rgba(255,196,64,.35)}
+  .frame{position:relative;border-radius:20px;overflow:hidden;background:#000;aspect-ratio:9/16;
+         box-shadow:0 20px 55px rgba(0,0,0,.65),0 0 0 1px rgba(255,215,110,.18)}
+  video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+  .play{position:absolute;inset:0;width:100%;padding:0;border:0;cursor:pointer;font:inherit;color:#fff;
+        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+        background:linear-gradient(180deg,rgba(0,0,0,.30),rgba(0,0,0,.66))}
+  .play .btn{width:86px;height:86px;border-radius:50%;background:rgba(255,215,110,.96);
+             display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(255,215,110,.14)}
+  .play .btn svg{width:34px;height:34px;margin-left:5px;fill:#241a05}
+  .play .lbl{font-size:14px;letter-spacing:2.4px;text-transform:uppercase;color:#ffe9b0}
+  .play.hide{display:none}
+  .from{margin:16px 0 0;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#bda87e}
 </style>
 </head>
 <body>
-<video id="v" src="video.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto" controls controlsList="nodownload noplaybackrate"></video>
+  <main class="card">
+    <h1>Happy New Year</h1>
+    <p class="name">Roaa</p>
+    <div class="frame">
+      <video id="v" src="roaa.mp4" playsinline webkit-playsinline preload="auto"></video>
+      <button class="play" id="p" type="button" aria-label="Play video">
+        <span class="btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="lbl">Tap to play</span>
+      </button>
+    </div>
+    <p class="from">from Yousef</p>
+  </main>
 <script>
-  var v = document.getElementById('v');
-  function play() {
-    var p = v.play();
-    if (p && typeof p.catch === 'function') { p.catch(function () {}); }
-  }
-  play();
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) play(); });
-  window.addEventListener('pageshow', play);
+  (function(){
+    var v=document.getElementById('v'), p=document.getElementById('p');
+    function start(){
+      p.classList.add('hide');
+      v.setAttribute('controls','');
+      var r=v.play();
+      if(r&&r.catch){r.catch(function(){ v.removeAttribute('controls'); p.classList.remove('hide'); });}
+    }
+    p.addEventListener('click',start);
+    v.addEventListener('ended',function(){
+      v.removeAttribute('controls');
+      p.querySelector('.lbl').textContent='Play again';
+      p.classList.remove('hide');
+    });
+    var a=v.play();
+    if(a&&a.then){a.then(function(){p.classList.add('hide'); v.setAttribute('controls','');}).catch(function(){});}
+  })();
 </script>
 </body>
 </html>
