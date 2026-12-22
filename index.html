@@ -6,65 +6,180 @@
 <meta name="theme-color" content="#050a12">
 <title>Happy New Year, Roaa</title>
 <style>
+  @font-face{
+    font-family:"Great Vibes";
+    src:url("greatvibes.ttf") format("truetype");
+    font-weight:400;font-style:normal;font-display:swap;
+  }
   :root{color-scheme:dark}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;min-height:100%}
+  html,body{margin:0;height:100%}
   body{
-    background:radial-gradient(120% 80% at 50% 0%,#12263a 0%,#08111c 45%,#03060a 100%);
-    color:#f6e6c4;
+    background:
+      radial-gradient(120% 62% at 50% -6%, #1d3a5c 0%, #102338 34%, #071322 62%, #03060c 100%);
+    color:#f7e9c9;
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    min-height:100vh;min-height:100dvh;
     display:flex;align-items:center;justify-content:center;
-    min-height:100vh;min-height:100dvh;padding:20px 16px;
+    padding:calc(22px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom));
+    overflow-x:hidden;
   }
-  .card{width:100%;max-width:420px;text-align:center}
-  h1{margin:0 0 2px;font-size:clamp(20px,6.2vw,26px);font-weight:500;letter-spacing:3px;text-transform:uppercase;color:#e8d7ae}
-  .name{margin:0 0 16px;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;
-        font-size:clamp(32px,11vw,44px);color:#ffd76e;text-shadow:0 0 26px rgba(255,196,64,.35)}
-  .frame{position:relative;border-radius:20px;overflow:hidden;background:#000;aspect-ratio:9/16;
-         box-shadow:0 20px 55px rgba(0,0,0,.65),0 0 0 1px rgba(255,215,110,.18)}
-  video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
-  .play{position:absolute;inset:0;width:100%;padding:0;border:0;cursor:pointer;font:inherit;color:#fff;
-        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-        background:linear-gradient(180deg,rgba(0,0,0,.30),rgba(0,0,0,.66))}
-  .play .btn{width:86px;height:86px;border-radius:50%;background:rgba(255,215,110,.96);
-             display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(255,215,110,.14)}
-  .play .btn svg{width:34px;height:34px;margin-left:5px;fill:#241a05}
-  .play .lbl{font-size:14px;letter-spacing:2.4px;text-transform:uppercase;color:#ffe9b0}
+  #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .wrap{position:relative;z-index:1;width:100%;max-width:400px;text-align:center}
+
+  .script{font-family:"Great Vibes",Georgia,serif;font-weight:400;margin:0}
+  h1{
+    font-size:clamp(40px,13vw,58px);line-height:1.06;
+    color:#ffe6a8;
+    text-shadow:0 0 26px rgba(255,186,74,.42),0 0 68px rgba(255,150,40,.20);
+  }
+  .love{
+    font-size:clamp(26px,8.4vw,34px);margin:6px 0 0;color:#fff6e6;
+    text-shadow:0 0 22px rgba(255,206,136,.35);
+  }
+  .love em{font-style:normal;color:#ffd06a}
+
+  .frame{
+    position:relative;margin:18px auto 0;width:100%;max-width:340px;
+    aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#05070d;
+    box-shadow:0 26px 60px rgba(0,0,0,.70),0 0 0 1px rgba(255,208,120,.26),
+               0 0 46px rgba(255,170,60,.12) inset;
+  }
+  video{display:block;width:100%;height:100%;object-fit:cover;background:#05070d}
+
+  .sound{
+    position:absolute;left:50%;bottom:14px;transform:translateX(-50%);
+    display:inline-flex;align-items:center;gap:8px;
+    padding:9px 16px;border-radius:999px;border:1px solid rgba(255,214,130,.45);
+    background:rgba(10,18,30,.62);backdrop-filter:blur(6px);
+    color:#ffe7b2;font:inherit;font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;
+    cursor:pointer;transition:opacity .35s ease, transform .35s ease;
+  }
+  .sound svg{width:15px;height:15px;fill:#ffd67a}
+  .sound.hide{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(8px)}
+
+  .play{
+    position:absolute;inset:0;width:100%;border:0;padding:0;cursor:pointer;font:inherit;color:#fff;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.66));
+  }
+  .play .btn{width:78px;height:78px;border-radius:50%;background:rgba(255,214,130,.96);
+             display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 11px rgba(255,214,130,.14)}
+  .play .btn svg{width:30px;height:30px;margin-left:5px;fill:#241a05}
+  .play .lbl{font-size:12px;letter-spacing:2.6px;text-transform:uppercase;color:#ffe9b0}
   .play.hide{display:none}
-  .from{margin:16px 0 0;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#bda87e}
+
+  .from{
+    margin:18px 0 0;font-size:12px;letter-spacing:3.4px;text-transform:uppercase;color:#c9b287;
+  }
+  .from b{display:block;font-family:"Great Vibes",Georgia,serif;font-weight:400;font-size:30px;
+          letter-spacing:0;text-transform:none;color:#ffd67a;margin-top:2px;
+          text-shadow:0 0 22px rgba(255,186,74,.35)}
 </style>
 </head>
 <body>
-  <main class="card">
-    <h1>Happy New Year</h1>
-    <p class="name">Roaa</p>
-    <div class="frame">
-      <video id="v" src="roaa.mp4" playsinline webkit-playsinline preload="auto"></video>
-      <button class="play" id="p" type="button" aria-label="Play video">
-        <span class="btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-        <span class="lbl">Tap to play</span>
-      </button>
-    </div>
-    <p class="from">from Yousef</p>
-  </main>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main class="wrap">
+  <h1 class="script">Happy New Year</h1>
+  <p class="script love">I love you <em>Roaa</em></p>
+
+  <div class="frame">
+    <video id="v" src="roaa_new_year.mp4" muted loop playsinline webkit-playsinline preload="auto" poster=""></video>
+    <button class="sound" id="s" type="button" aria-label="Turn the sound on">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h3l4-4v14l-4-4H4V9zm11.5-1.2a5 5 0 010 8.4l-1-1.6a3.2 3.2 0 000-5.2l1-1.6z"/></svg>
+      Tap for sound
+    </button>
+    <button class="play hide" id="p" type="button" aria-label="Play">
+      <span class="btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+      <span class="lbl">Tap to play</span>
+    </button>
+  </div>
+
+  <p class="from">from<b>Yousef</b></p>
+</main>
+
 <script>
-  (function(){
-    var v=document.getElementById('v'), p=document.getElementById('p');
-    function start(){
-      p.classList.add('hide');
-      v.setAttribute('controls','');
-      var r=v.play();
-      if(r&&r.catch){r.catch(function(){ v.removeAttribute('controls'); p.classList.remove('hide'); });}
+(function(){
+  var v = document.getElementById('v'),
+      s = document.getElementById('s'),
+      p = document.getElementById('p');
+
+  function kick(){
+    var r = v.play();
+    if (r && r.catch) r.catch(function(){ p.classList.remove('hide'); });
+  }
+  kick();
+
+  s.addEventListener('click', function(){
+    v.muted = false;
+    v.volume = 1;
+    s.classList.add('hide');
+    kick();
+  });
+
+  p.addEventListener('click', function(){
+    p.classList.add('hide');
+    v.muted = true;
+    kick();
+  });
+
+  v.addEventListener('ended', function(){ if (!v.loop) p.classList.remove('hide'); });
+
+  /* stars + snow */
+  var c = document.getElementById('sky'), ctx = c.getContext('2d'),
+      stars = [], flakes = [], W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+  function resize(){
+    W = c.clientWidth; H = c.clientHeight;
+    c.width = Math.round(W * DPR); c.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    stars = [];
+    var n = Math.round(W * H / 5200);
+    for (var i = 0; i < n; i++){
+      stars.push({x: Math.random() * W, y: Math.random() * H * 0.86,
+                  r: Math.random() * 1.1 + 0.35, a: Math.random() * 0.6 + 0.25,
+                  sp: Math.random() * 1.6 + 0.5, ph: Math.random() * 6.28});
     }
-    p.addEventListener('click',start);
-    v.addEventListener('ended',function(){
-      v.removeAttribute('controls');
-      p.querySelector('.lbl').textContent='Play again';
-      p.classList.remove('hide');
-    });
-    var a=v.play();
-    if(a&&a.then){a.then(function(){p.classList.add('hide'); v.setAttribute('controls','');}).catch(function(){});}
-  })();
+    flakes = [];
+    var m = Math.round(W * H / 14000);
+    for (var j = 0; j < m; j++){
+      flakes.push({x: Math.random() * W, y: Math.random() * H,
+                   r: Math.random() * 1.5 + 0.7, vy: Math.random() * 14 + 9,
+                   vx: Math.random() * 8 - 4, ph: Math.random() * 6.28});
+    }
+  }
+
+  var last = performance.now();
+  function draw(now){
+    var dt = Math.min((now - last) / 1000, 0.05); last = now;
+    var t = now / 1000;
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < stars.length; i++){
+      var st = stars[i];
+      ctx.globalAlpha = st.a * (0.55 + 0.45 * Math.sin(t * st.sp + st.ph));
+      ctx.fillStyle = '#fff8e6';
+      ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    for (var j = 0; j < flakes.length; j++){
+      var f = flakes[j];
+      f.y += f.vy * dt;
+      f.x += (f.vx + Math.sin(t * 0.8 + f.ph) * 6) * dt;
+      if (f.y > H + 4){ f.y = -6; f.x = Math.random() * W; }
+      if (f.x > W + 4) f.x = -4; else if (f.x < -4) f.x = W + 4;
+      ctx.globalAlpha = 0.75;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  window.addEventListener('orientationchange', resize);
+  requestAnimationFrame(draw);
+})();
 </script>
 </body>
 </html>
